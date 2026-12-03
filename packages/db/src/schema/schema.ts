@@ -1066,6 +1066,8 @@ export const environmentBuilds = pgTable(
 		primaryRepositoryId: uuid("primary_repository_id"),
 		commitSha: text("commit_sha"),
 		goldenRef: text("golden_ref"),
+		/** The box the build ran in, set before it is created; a restarted build names its last box. */
+		sandboxName: text("sandbox_name"),
 		goldenDeletedAt: timestamp("golden_deleted_at", { withTimezone: true }),
 		imageDigest: text("image_digest"),
 		goldenSnapshotId: text("golden_snapshot_id"),
